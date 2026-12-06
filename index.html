@@ -40,6 +40,8 @@ a{color:#A8262B}a:hover{color:#761B1E}
 .hcard{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
 .hcard-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 24px rgba(28,25,23,.35)}
 .hcard-back{transform:rotateY(180deg)}
+.hcard-face{transition:visibility 0s .38s}
+.hcard[aria-pressed="true"] .hcard-face:not(.hcard-back),.hcard[aria-pressed="false"] .hcard-back{visibility:hidden}
 .foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.35;background:linear-gradient(115deg,transparent 20%,rgba(255,236,170,.0) 30%,rgba(255,226,140,.75) 42%,rgba(255,255,255,.9) 48%,rgba(232,166,49,.7) 54%,rgba(255,236,170,0) 66%,transparent 80%);background-size:260% 260%;animation:foil 6s ease-in-out infinite}
 @keyframes foil{0%,100%{background-position:100% 0}50%{background-position:0 100%}}
 .wob{animation:wob 3s ease-in-out infinite}
@@ -74,7 +76,7 @@ a{color:#A8262B}a:hover{color:#761B1E}
 .pt{position:absolute;left:50%;top:0;opacity:0;line-height:0}
 .torn .pt{animation:pt 1.05s cubic-bezier(.15,.75,.35,1) both}
 @keyframes pt{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.3)}65%{opacity:1;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 60px)) rotate(var(--r)) scale(.85)}}
-.iris{animation:iris 1s cubic-bezier(.65,0,.25,1) .62s both}
+.iris{animation:iris 1s cubic-bezier(.65,0,.25,1) .62s backwards}
 @keyframes iris{0%{clip-path:circle(0px at 50% 48%)}100%{clip-path:circle(560px at 50% 48%)}}
 .ring{position:absolute;left:50%;top:48%;width:0;height:0;border-radius:50%;translate:-50% -50%;box-shadow:0 0 0 5px #E8A631,0 0 0 11px #A8262B,0 0 26px 12px rgba(232,166,49,.45);z-index:40;pointer-events:none;animation:ring 1s cubic-bezier(.65,0,.25,1) .62s both}
 @keyframes ring{0%{width:0;height:0;opacity:0}8%{opacity:1}85%{opacity:1}100%{width:1120px;height:1120px;opacity:0}}

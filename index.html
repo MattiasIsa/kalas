@@ -441,6 +441,13 @@ function render(){
 document.querySelectorAll('[data-on-click]').forEach(el=>el.addEventListener('click',e=>{ const f=vals[el.dataset.onClick]; if(typeof f==='function') f(e); }));
 render();
 comp.componentDidMount && comp.componentDidMount();
+// small phones: scale the 390px-wide layout down to fit instead of overflowing
+const rootEl=document.querySelector('body > div');
+const rootH=rootEl.style.height;
+function fit(){ const z=Math.min(1, window.innerWidth/390);
+  if(z<1){ rootEl.style.zoom=z; rootEl.style.height=(window.innerHeight/z)+'px'; }
+  else { rootEl.style.zoom=''; rootEl.style.height=rootH; } }
+fit(); window.addEventListener('resize',fit);
 </script>
 </body>
 </html>

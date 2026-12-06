@@ -37,11 +37,13 @@ a{color:#A8262B}a:hover{color:#761B1E}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
 .hcard-sway{animation:sway 6s ease-in-out infinite;transform-style:preserve-3d}
 @keyframes sway{0%,100%{transform:rotateY(-14deg) rotateX(3deg)}50%{transform:rotateY(14deg) rotateX(-2deg)}}
-.hcard{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.hcard{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+@keyframes hflipA{0%{transform:rotateY(0deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}50%{transform:rotateY(90deg);animation-timing-function:step-end}50.01%{transform:rotateY(-90deg);animation-timing-function:cubic-bezier(0,.55,.45,1)}100%{transform:rotateY(0deg)}}
+@keyframes hflipB{0%{transform:rotateY(0deg);animation-timing-function:cubic-bezier(.55,0,1,.45)}50%{transform:rotateY(90deg);animation-timing-function:step-end}50.01%{transform:rotateY(-90deg);animation-timing-function:cubic-bezier(0,.55,.45,1)}100%{transform:rotateY(0deg)}}
 .hcard-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 24px rgba(28,25,23,.35)}
-.hcard-back{transform:rotateY(180deg)}
-.hcard-face{transition:visibility 0s 0s}
-.hcard[aria-pressed="true"] .hcard-face:not(.hcard-back),.hcard[aria-pressed="false"] .hcard-back{visibility:hidden;transition:visibility 0s .32s}
+.hcard-back{transform:none}
+.hcard-face{transition:visibility 0s .3s}
+.hcard[aria-pressed="true"] .hcard-face:not(.hcard-back),.hcard[aria-pressed="false"] .hcard-back{visibility:hidden}
 .foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.35;background:linear-gradient(115deg,transparent 20%,rgba(255,236,170,.0) 30%,rgba(255,226,140,.75) 42%,rgba(255,255,255,.9) 48%,rgba(232,166,49,.7) 54%,rgba(255,236,170,0) 66%,transparent 80%);background-size:260% 260%;animation:foil 6s ease-in-out infinite}
 @keyframes foil{0%,100%{background-position:100% 0}50%{background-position:0 100%}}
 .wob{animation:wob 3s ease-in-out infinite}
@@ -406,9 +408,9 @@ class Component extends DCLogic {
       clock,
       cardSrc: this.state.card ? '/_blob/58a891a99a2d04d62b5f56a7ea73b1cd' : '/_blob/93912df199fee1d2804a03c8180b1c11',
       cardAlt: this.state.card ? 'Porträtt av pappa' : 'Pappa i randig tröja',
-      flipCard: () => this.setState({ card: this.state.card ? 0 : 1 }),
+      flipCard: () => this.setState({ card: this.state.card ? 0 : 1, flips: (this.state.flips || 0) + 1 }),
       cardFlipped: this.state.card ? 'true' : 'false',
-      cardStyle: 'transform: rotateY(' + (this.state.card ? 180 : 0) + 'deg)',
+      cardStyle: this.state.flips ? 'animation: ' + (this.state.flips % 2 ? 'hflipA' : 'hflipB') + ' .6s linear' : '',
       stack,
       stackDone: done,
       stackCount: pad(Math.min(idx + 1, photos.length)) + ' / ' + pad(photos.length),
